@@ -26,6 +26,7 @@ import { ImageGalleryEditor } from "@/components/admin/image-gallery-editor";
 import { SpecsEditor } from "@/components/admin/specs-editor";
 import { slugify } from "@/lib/slugify";
 import { formatPrice } from "@/lib/utils";
+import { formatVnDateTimeParts } from "@/lib/date-vn";
 import { createProduct, updateProduct, type ProductFormData } from "@/app/actions/product";
 
 export interface InitialProductData {
@@ -46,6 +47,7 @@ export interface InitialProductData {
   internalNote?: string | null;
   warrantyNote?: string | null;
   warrantyImages?: string | null; // JSON
+  createdAt?: Date | string;
   categoryId: string;
 }
 
@@ -268,6 +270,14 @@ export function ProductForm({ initialData, categories }: ProductFormProps) {
             <h1 className="text-xl font-bold text-[#111]">
               {isEditing ? `Sửa: ${initialData?.name}` : "Thêm sản phẩm mới"}
             </h1>
+            {isEditing && initialData?.createdAt && (
+              <p className="text-xs text-[#74746E] mt-0.5 tabular-nums">
+                {(() => {
+                  const { date, time } = formatVnDateTimeParts(initialData.createdAt);
+                  return `Đăng lúc: ${date} ${time}`;
+                })()}
+              </p>
+            )}
           </div>
         </div>
 

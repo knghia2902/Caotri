@@ -112,6 +112,24 @@ export function formatVnFullDate(dateKey: string): string {
   return `${pad2(day)}/${pad2(month)}/${year}`;
 }
 
+/**
+ * Định dạng ngày (dd/MM/yyyy) và giờ (HH:mm) theo múi giờ Việt Nam (Asia/Ho_Chi_Minh)
+ */
+export function formatVnDateTimeParts(date: Date | string | number): {
+  date: string;
+  time: string;
+} {
+  const d = date instanceof Date ? date : new Date(date);
+  if (Number.isNaN(d.getTime())) {
+    return { date: "--/--/----", time: "--:--" };
+  }
+  const vn = new Date(d.getTime() + VN_OFFSET_MS);
+  return {
+    date: `${pad2(vn.getUTCDate())}/${pad2(vn.getUTCMonth() + 1)}/${vn.getUTCFullYear()}`,
+    time: `${pad2(vn.getUTCHours())}:${pad2(vn.getUTCMinutes())}`,
+  };
+}
+
 function buildDailyBuckets(startKey: string, count: number): PeriodBucket[] {
   const buckets: PeriodBucket[] = [];
   for (let i = 0; i < count; i++) {

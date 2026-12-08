@@ -36,6 +36,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { formatPrice, normalizeImageUrl } from "@/lib/utils";
+import { formatVnDateTimeParts } from "@/lib/date-vn";
 import {
   deleteProduct,
   toggleProductFeatured,
@@ -60,6 +61,7 @@ export interface ProductItem {
   internalNote?: string | null;
   warrantyNote?: string | null;
   warrantyImages?: string | null;
+  createdAt: Date | string;
   categoryId: string;
   category: {
     id: string;
@@ -583,13 +585,14 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                 <th className="py-3 px-4 align-middle text-center">Bảo hành</th>
                 <th className="py-3 px-4 align-middle text-center">Nổi bật</th>
                 <th className="py-3 px-4 align-middle text-center">Tồn kho</th>
+                <th className="py-3 px-4 align-middle whitespace-nowrap">Ngày đăng</th>
                 <th className="py-3 px-4 align-middle text-right">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E7E7E3]">
               {filteredProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-12 text-center text-[#74746E]">
+                  <td colSpan={9} className="py-12 text-center text-[#74746E]">
                     <Package className="w-10 h-10 mx-auto mb-3 text-[#A3A39D]" />
                     <p className="text-sm font-medium">Không tìm thấy sản phẩm nào phù hợp</p>
                     <p className="text-xs text-[#A3A39D] mt-1">
@@ -766,6 +769,23 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                           )}
                           <span>{product.inStock ? "Còn hàng" : "Hết hàng"}</span>
                         </button>
+                      </td>
+
+                      {/* Created At */}
+                      <td className="py-3 px-4 align-middle">
+                        {(() => {
+                          const { date, time } = formatVnDateTimeParts(product.createdAt);
+                          return (
+                            <div className="flex flex-col justify-center">
+                              <span className="text-xs font-medium text-[#111] tabular-nums whitespace-nowrap">
+                                {date}
+                              </span>
+                              <span className="text-[11px] text-[#74746E] tabular-nums whitespace-nowrap">
+                                {time}
+                              </span>
+                            </div>
+                          );
+                        })()}
                       </td>
 
                       {/* Actions */}
