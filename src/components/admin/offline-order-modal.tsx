@@ -531,7 +531,10 @@ export function OfflineOrderModal({
                           )}
 
                           {item.productId && (
-                            <label className="inline-flex items-center gap-2 text-xs text-[#555550] cursor-pointer select-none whitespace-nowrap">
+                            <label
+                              title="Tự động đánh dấu hết hàng và lưu kho (ẩn khỏi website)"
+                              className="inline-flex items-center gap-2 text-xs text-[#555550] cursor-pointer select-none whitespace-nowrap"
+                            >
                               <input
                                 type="checkbox"
                                 checked={item.markOutOfStock}
@@ -543,7 +546,7 @@ export function OfflineOrderModal({
                                 disabled={isPending}
                                 className="w-3.5 h-3.5 rounded border-[#D5D5D0] accent-[#111111] shrink-0"
                               />
-                              Đánh dấu hết hàng
+                              Hết hàng &amp; Lưu kho
                             </label>
                           )}
                         </div>

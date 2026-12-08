@@ -6,6 +6,7 @@ import { requireRole } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { getStatusLabel } from "@/lib/utils";
 import { sendNewOrderNotification } from "@/lib/email";
+import { invalidateStorefrontCache } from "@/lib/storefront-data";
 import { getVnDateKey, isValidDateKey, vnStartOfDay } from "@/lib/date-vn";
 import {
   checkoutSchema,
@@ -284,11 +285,11 @@ export async function createOfflineOrderAction(
         },
       });
 
-      // Cập nhật trạng thái hết hàng nếu Admin tích chọn
+      // Cập nhật trạng thái hết hàng và lưu kho (ẩn khỏi website) nếu Admin tích chọn
       if (outOfStockProductIds.length > 0) {
         await tx.product.updateMany({
           where: { id: { in: outOfStockProductIds } },
-          data: { inStock: false },
+          data: { inStock: false, isArchived: true },
         });
       }
 
@@ -312,6 +313,12 @@ export async function createOfflineOrderAction(
 
       return order;
     });
+
+    if (outOfStockProductIds.length > 0) {
+      invalidateStorefrontCache();
+      revalidatePath("/");
+      revalidatePath("/products");
+    }
 
     revalidatePath("/admin");
     revalidatePath("/admin/orders");
