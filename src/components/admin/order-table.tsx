@@ -7,6 +7,7 @@ import {
   Search,
   Phone,
   MessageSquare,
+  StickyNote,
   ChevronRight,
   ChevronLeft,
   ShoppingBag,
@@ -357,8 +358,8 @@ export function OrderTable({
                 <th className="py-3.5 px-4 whitespace-nowrap">Khách Hàng</th>
                 <th className="py-3.5 px-4 whitespace-nowrap">Số Điện Thoại</th>
                 <th className="py-3.5 px-4 whitespace-nowrap">Sản Phẩm</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">Tổng Tiền</th>
-                <th className="py-3.5 px-4 whitespace-nowrap">Trạng Thái</th>
+                <th className="py-3.5 pl-4 pr-6 text-right whitespace-nowrap">Tổng Tiền</th>
+                <th className="py-3.5 px-4 text-center whitespace-nowrap">Trạng Thái</th>
                 <th className="py-3.5 px-4 text-center whitespace-nowrap">Chi Tiết</th>
               </tr>
             </thead>
@@ -409,24 +410,26 @@ export function OrderTable({
                       </td>
 
                       {/* Customer Info */}
-                      <td className="py-3.5 px-4 max-w-[200px]">
-                        <div className="font-medium text-[#111] truncate">
-                          {order.customerName}
+                      <td className="py-3.5 px-4 max-w-[230px]">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="font-medium text-[#111] truncate">
+                            {order.customerName}
+                          </span>
+                          {order.customerNotes && (
+                            <span
+                              title={`Ghi chú: ${order.customerNotes}`}
+                              className="inline-flex shrink-0 cursor-help"
+                            >
+                              <StickyNote className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                            </span>
+                          )}
                         </div>
                         <div
-                          className="text-[11px] text-[#74746E] truncate mt-0.5"
+                          className="text-[11px] text-[#74746E] truncate max-w-[230px] mt-0.5"
                           title={order.customerAddress}
                         >
                           {order.customerAddress}
                         </div>
-                        {order.customerNotes && (
-                          <div
-                            className="text-[10px] text-amber-700 bg-amber-50 rounded px-1.5 py-0.5 mt-1 inline-block max-w-full truncate"
-                            title={`Khách ghi chú: ${order.customerNotes}`}
-                          >
-                            Ghi chú: {order.customerNotes}
-                          </div>
-                        )}
                       </td>
 
                       {/* Phone & Quick Actions */}
@@ -481,15 +484,15 @@ export function OrderTable({
                       </td>
 
                       {/* Total Amount */}
-                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                      <td className="py-3.5 pl-4 pr-6 text-right whitespace-nowrap">
                         <div className="font-bold text-[#111] text-sm tabular-nums">
                           {formatVND(order.totalAmount)}
                         </div>
                       </td>
 
                       {/* Status Dropdown */}
-                      <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="flex items-center gap-1.5">
+                      <td className="py-3.5 px-4 text-center whitespace-nowrap">
+                        <div className="inline-flex items-center justify-center gap-1.5">
                           <select
                             value={order.status}
                             disabled={updatingId === order.id}
@@ -500,7 +503,7 @@ export function OrderTable({
                                 e.target.value as OrderStatus
                               )
                             }
-                            className={`bg-transparent border-0 rounded-md px-1.5 py-1 text-xs font-medium cursor-pointer focus:outline-none hover:bg-[#F3F3F1] transition-colors whitespace-nowrap ${getStatusTextClass(
+                            className={`w-auto inline-block bg-transparent border-0 rounded-md px-1.5 py-1 text-xs font-medium cursor-pointer focus:outline-none hover:bg-[#F3F3F1] transition-colors whitespace-nowrap ${getStatusTextClass(
                               order.status
                             )}`}
                           >
