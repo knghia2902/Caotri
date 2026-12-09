@@ -109,7 +109,9 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl">
+    <form onSubmit={handleSubmit} className="space-y-6 w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div className="space-y-6">
       {/* Block 1: Logo & Nhận diện thương hiệu */}
       <div className="rounded-[10px] border border-[#E7E7E3] bg-white p-6 space-y-5">
         <div className="flex items-center gap-3 pb-3 border-b border-[#E7E7E3]">
@@ -304,7 +306,9 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
           </div>
         </div>
       </div>
+        </div>
 
+        <div className="space-y-6">
       {/* Block 4: Cấu hình Thông báo Email khi có đơn hàng (Gmail SMTP) */}
       <div className="rounded-[10px] border border-[#E7E7E3] bg-white p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E7E7E3]">
@@ -518,6 +522,8 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
               className="w-full rounded-xl border border-[#D5D5D0] p-3 text-sm text-[#111] placeholder:text-[#A3A39D] focus:outline-none focus:ring-2 focus:ring-[#111] transition-all resize-y"
             />
           </div>
+        </div>
+      </div>
         </div>
       </div>
 

@@ -222,7 +222,7 @@ export function BackupManager({ initialConfig, initialBackups }: BackupManagerPr
   };
 
   return (
-    <div className="space-y-8 max-w-5xl">
+    <div className="space-y-8 w-full">
       {/* 1. KHỐI GOOGLE DRIVE */}
       <div className="rounded-[10px] border border-[#E7E7E3] bg-white p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E7E7E3]">

@@ -21,7 +21,7 @@ export default async function AdminUsersPage() {
   const users = await getUsersAction();
 
   return (
-    <div className="space-y-6 max-w-6xl">
+    <div className="space-y-6 w-full">
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-[#111]">

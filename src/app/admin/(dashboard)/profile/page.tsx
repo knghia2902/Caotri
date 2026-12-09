@@ -20,7 +20,7 @@ export default async function AdminProfilePage() {
   const roleLabel = isAdmin ? "Quản trị viên" : "Nhân viên";
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 w-full">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-[#111111]">
           Hồ sơ cá nhân &amp; Bảo mật

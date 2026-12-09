@@ -587,7 +587,7 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                 <th className="py-3 px-4 align-middle text-center whitespace-nowrap">Nổi bật</th>
                 <th className="py-3 px-4 align-middle text-center whitespace-nowrap">Tồn kho</th>
                 <th className="py-3 px-4 align-middle whitespace-nowrap">Ngày đăng</th>
-                <th className="py-3 px-4 align-middle text-right whitespace-nowrap">Thao tác</th>
+                <th className="py-3 px-4 align-middle text-center whitespace-nowrap">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E7E7E3]">
@@ -786,8 +786,8 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                       </td>
 
                       {/* Actions */}
-                      <td className="py-3 px-4 align-middle text-right whitespace-nowrap">
-                        <div className="inline-flex items-center justify-end gap-0.5">
+                      <td className="py-3 px-4 align-middle text-center whitespace-nowrap">
+                        <div className="inline-flex items-center justify-center gap-0.5">
                           {/* Xem trên storefront */}
                           <a
                             href={`/products/${product.slug}`}

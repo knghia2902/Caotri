@@ -60,7 +60,7 @@ export function ChangePasswordCard({ userEmail }: ChangePasswordCardProps) {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E7E7E3] bg-white p-6 space-y-5 max-w-4xl">
+    <div className="rounded-2xl border border-[#E7E7E3] bg-white p-6 space-y-5 w-full">
       <div className="flex items-center gap-3 pb-3 border-b border-[#E7E7E3]">
         <div className="w-9 h-9 rounded-lg bg-[#111]/5 border border-[#111]/15 flex items-center justify-center text-[#111]">
           <KeyRound className="w-5 h-5" />
