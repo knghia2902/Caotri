@@ -709,14 +709,13 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                           <button
                             type="button"
                             onClick={() => setViewingWarrantyProduct(product)}
-                            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+                            className="whitespace-nowrap text-xs font-medium text-sky-600 transition-colors hover:opacity-80 cursor-pointer"
                             title="Bấm để xem hồ sơ bảo hành & ảnh hóa đơn"
                           >
-                            <ShieldCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                            <span>Còn BH</span>
+                            Còn BH
                           </button>
                         ) : (
-                          <span className="text-xs text-[#A3A39D] font-medium whitespace-nowrap">
+                          <span className="whitespace-nowrap text-xs font-medium text-[#74746E]">
                             Hết BH
                           </span>
                         )}
@@ -758,18 +757,12 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                           onClick={() => handleToggleStock(product)}
                           disabled={togglingStockId === product.id}
                           title="Bấm 1-Click để đổi trạng thái Còn hàng / Hết hàng"
-                          className={`h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-lg text-xs font-medium border transition-all whitespace-nowrap ${
-                            product.inStock
-                              ? "bg-emerald-50 text-[#21A366] border-emerald-200 hover:bg-emerald-100"
-                              : "bg-red-50 text-[#D94A4A] border-red-200 hover:bg-red-100"
+                          className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-xs font-medium transition-colors hover:opacity-80 disabled:opacity-50 cursor-pointer ${
+                            product.inStock ? "text-[#21A366]" : "text-[#D94A4A]"
                           }`}
                         >
-                          {togglingStockId === product.id ? (
+                          {togglingStockId === product.id && (
                             <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
-                          ) : product.inStock ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                          ) : (
-                            <XCircle className="w-3.5 h-3.5 shrink-0" />
                           )}
                           <span>{product.inStock ? "Còn hàng" : "Hết hàng"}</span>
                         </button>
