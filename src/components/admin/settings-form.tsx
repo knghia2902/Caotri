@@ -405,9 +405,6 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
               placeholder="VD: nguyenlecaotri@gmail.com (hoặc nhiều email cách nhau dấu phẩy)"
               disabled={isPending}
             />
-            <p className="text-[11px] text-[#A3A39D] mt-1">
-              Email mà hệ thống sẽ bắn thông báo đơn hàng mới về (có thể điền cùng email gửi bên dưới).
-            </p>
           </div>
 
           {/* Gmail gửi thư */}
@@ -466,10 +463,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
         </div>
 
         {/* Nút gửi thử email */}
-        <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-[#E7E7E3]">
-          <p className="text-xs text-[#74746E]">
-            Kiểm tra kết nối và gửi 1 thư thử nghiệm vào hòm thư của bạn:
-          </p>
+        <div className="pt-2 flex items-center justify-end border-t border-[#E7E7E3]">
           <Button
             type="button"
             variant="outline"
