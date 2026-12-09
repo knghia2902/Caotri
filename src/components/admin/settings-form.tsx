@@ -17,7 +17,6 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
-  CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -342,14 +341,32 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
         </div>
 
         {/* Hướng dẫn nhanh Google App Password */}
-        <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E7E7E3] text-xs space-y-2 text-[#555550]">
-          <div className="font-semibold text-[#111] flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            <span>Hướng dẫn thiết lập Mật khẩu ứng dụng Gmail (Chỉ mất 1 phút):</span>
-          </div>
-          <ol className="list-decimal list-inside space-y-1 pl-1 text-[11px] leading-relaxed">
+        <details className="group rounded-[8px] border border-[#E7E7E3] bg-[#F7F7F5] px-3.5 py-2.5 text-xs text-[#555550]">
+          <summary className="flex flex-wrap items-center justify-between gap-2 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
+            <span className="font-semibold text-[#111]">
+              Hướng dẫn lấy Mật khẩu ứng dụng (16 ký tự)
+            </span>
+            <div className="flex items-center gap-3">
+              <a
+                href="https://myaccount.google.com/apppasswords"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="text-blue-600 hover:underline inline-flex items-center gap-1 font-medium"
+              >
+                myaccount.google.com/apppasswords <ExternalLink className="w-3 h-3" />
+              </a>
+              <span className="text-[11px] font-medium text-[#74746E] group-open:hidden">
+                Xem chi tiết ▾
+              </span>
+              <span className="text-[11px] font-medium text-[#74746E] hidden group-open:inline">
+                Thu gọn ▴
+              </span>
+            </div>
+          </summary>
+          <ol className="mt-2.5 pt-2.5 border-t border-[#E7E7E3] list-decimal list-inside space-y-1 text-[11px] leading-relaxed">
             <li>
-              Đăng nhập Gmail, vào trang Bảo mật Google:{" "}
+              Bật xác minh 2 bước tại{" "}
               <a
                 href="https://myaccount.google.com/security"
                 target="_blank"
@@ -359,9 +376,8 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
                 myaccount.google.com/security <ExternalLink className="w-3 h-3 inline" />
               </a>
             </li>
-            <li>Đảm bảo tài khoản đã <strong>Bật xác minh 2 bước</strong>.</li>
             <li>
-              Truy cập trang tạo Mật khẩu ứng dụng:{" "}
+              Tạo mã tại{" "}
               <a
                 href="https://myaccount.google.com/apppasswords"
                 target="_blank"
@@ -371,10 +387,9 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
                 myaccount.google.com/apppasswords <ExternalLink className="w-3 h-3 inline" />
               </a>
             </li>
-            <li>Đặt tên (VD: <em>Caotri Gear</em>) và bấm <strong>Tạo</strong>. Google sẽ cấp mã 16 chữ cái màu vàng.</li>
-            <li>Sao chép mã 16 chữ cái đó dán vào ô <strong>Mật khẩu ứng dụng</strong> bên dưới.</li>
+            <li>Dán mã 16 ký tự vào ô bên dưới.</li>
           </ol>
-        </div>
+        </details>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Email nhận thông báo (Admin) */}
@@ -434,9 +449,6 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
-            <p className="text-[11px] text-amber-700 mt-1 font-medium">
-              ⚠️ Chú ý: Đây là mã 16 chữ cái tạo từ link hướng dẫn phía trên, KHÔNG dùng mật khẩu đăng nhập tài khoản Google.
-            </p>
           </div>
 
           {/* Tên người gửi hiển thị */}

@@ -525,8 +525,8 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
             className="h-10 rounded-lg bg-white border border-[#E7E7E3] px-3 text-xs text-[#111] focus:outline-none focus:ring-2 focus:border-[#111] focus:ring-0"
           >
             <option value="all">Tất cả tồn kho</option>
-            <option value="in_stock">🟢 Còn hàng</option>
-            <option value="out_of_stock">🔴 Hết hàng</option>
+            <option value="in_stock">Còn hàng</option>
+            <option value="out_of_stock">Hết hàng</option>
           </select>
 
           {/* Warranty Filter */}
@@ -536,7 +536,7 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
             className="h-10 rounded-lg bg-white border border-[#E7E7E3] px-3 text-xs text-[#111] focus:outline-none focus:ring-2 focus:border-[#111] focus:ring-0"
           >
             <option value="all">Bảo hành: Tất cả</option>
-            <option value="warranty">🛡️ Còn BH</option>
+            <option value="warranty">Còn BH</option>
             <option value="no_warranty">Hết BH</option>
           </select>
 
@@ -547,8 +547,8 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
             className="h-10 rounded-lg bg-white border border-[#E7E7E3] px-3 text-xs text-[#111] focus:outline-none focus:ring-2 focus:border-[#111] focus:ring-0"
           >
             <option value="all">Kho: Tất cả ({products.length})</option>
-            <option value="active">🌐 Đang bán ({activeProducts.length})</option>
-            <option value="archived">📦 Đã lưu kho ({archivedCount})</option>
+            <option value="active">Đang bán ({activeProducts.length})</option>
+            <option value="archived">Đã lưu kho ({archivedCount})</option>
           </select>
 
           {/* Featured Filter */}
@@ -558,7 +558,7 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
             className="h-10 rounded-lg bg-white border border-[#E7E7E3] px-3 text-xs text-[#111] focus:outline-none focus:ring-2 focus:border-[#111] focus:ring-0"
           >
             <option value="all">Tất cả sản phẩm</option>
-            <option value="featured">⭐ Sản phẩm Nổi bật</option>
+            <option value="featured">Sản phẩm Nổi bật</option>
             <option value="standard">Tiêu chuẩn</option>
           </select>
 
