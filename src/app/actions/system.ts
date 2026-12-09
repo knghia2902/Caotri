@@ -9,6 +9,18 @@ import { requireRole } from "@/lib/auth";
 
 const execAsync = promisify(exec);
 
+const METRICS_CACHE_TTL_MS = 60_000;
+
+let uploadsStatsCache: {
+  data: { totalFiles: number; totalBytes: number };
+  expiresAt: number;
+} | null = null;
+
+let pm2ProcessCache: {
+  data: VpsMetrics["pm2Process"];
+  expiresAt: number;
+} | null = null;
+
 export interface VpsMetrics {
   disk: {
     totalBytes: number;
@@ -137,51 +149,69 @@ export async function getVpsMetricsAction(): Promise<{ success: boolean; data?: 
     const loadAvg = os.loadavg();
     const uptimeSec = Math.floor(os.uptime());
 
-    // 4. Đo thư mục hình ảnh uploads (để người dùng nắm bắt dung lượng ảnh)
+    // 4. Đo thư mục hình ảnh uploads (để người dùng nắm bắt dung lượng ảnh) - cached 60s
+    const now = Date.now();
     let uploadFilesCount = 0;
     let uploadTotalBytes = 0;
 
-    try {
-      const uploadDir = path.join(process.cwd(), "public", "uploads");
-      if (fs.existsSync(uploadDir)) {
-        const files = await fs.promises.readdir(uploadDir);
-        for (const file of files) {
-          if (file === ".gitkeep") continue;
-          try {
-            const stat = await fs.promises.stat(path.join(uploadDir, file));
-            if (stat.isFile()) {
-              uploadFilesCount++;
-              uploadTotalBytes += stat.size;
+    if (uploadsStatsCache && uploadsStatsCache.expiresAt > now) {
+      uploadFilesCount = uploadsStatsCache.data.totalFiles;
+      uploadTotalBytes = uploadsStatsCache.data.totalBytes;
+    } else {
+      try {
+        const uploadDir = path.join(process.cwd(), "public", "uploads");
+        if (fs.existsSync(uploadDir)) {
+          const files = await fs.promises.readdir(uploadDir);
+          for (const file of files) {
+            if (file === ".gitkeep") continue;
+            try {
+              const stat = await fs.promises.stat(path.join(uploadDir, file));
+              if (stat.isFile()) {
+                uploadFilesCount++;
+                uploadTotalBytes += stat.size;
+              }
+            } catch {
+              // ignore individual stat error
             }
-          } catch {
-            // ignore individual stat error
           }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
+      uploadsStatsCache = {
+        data: { totalFiles: uploadFilesCount, totalBytes: uploadTotalBytes },
+        expiresAt: now + METRICS_CACHE_TTL_MS,
+      };
     }
 
-    // 5. Kiểm tra PM2 Process nếu có
+    // 5. Kiểm tra PM2 Process nếu có - cached 60s
     let pm2Info: VpsMetrics["pm2Process"] = undefined;
-    try {
-      if (process.platform === "linux") {
-        const { stdout } = await execAsync("pm2 jlist 2>/dev/null || true");
-        const list = JSON.parse(stdout);
-        const app = list.find((p: any) => p.name === "caotri-gear" || p.name === "caotri");
-        if (app) {
-          const pmUptimeSec = Math.floor((Date.now() - (app.pm2_env?.pm_uptime || Date.now())) / 1000);
-          pm2Info = {
-            name: app.name,
-            status: app.pm2_env?.status || "online",
-            memoryFormatted: formatBytes(app.monit?.memory || 0),
-            uptimeFormatted: formatUptime(pmUptimeSec),
-            restarts: app.pm2_env?.restart_time || 0,
-          };
+    if (pm2ProcessCache && pm2ProcessCache.expiresAt > now) {
+      pm2Info = pm2ProcessCache.data;
+    } else {
+      try {
+        if (process.platform === "linux") {
+          const { stdout } = await execAsync("pm2 jlist 2>/dev/null || true");
+          const list = JSON.parse(stdout);
+          const app = list.find((p: any) => p.name === "caotri-gear" || p.name === "caotri");
+          if (app) {
+            const pmUptimeSec = Math.floor((Date.now() - (app.pm2_env?.pm_uptime || Date.now())) / 1000);
+            pm2Info = {
+              name: app.name,
+              status: app.pm2_env?.status || "online",
+              memoryFormatted: formatBytes(app.monit?.memory || 0),
+              uptimeFormatted: formatUptime(pmUptimeSec),
+              restarts: app.pm2_env?.restart_time || 0,
+            };
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
+      pm2ProcessCache = {
+        data: pm2Info,
+        expiresAt: now + METRICS_CACHE_TTL_MS,
+      };
     }
 
     // 6. Tên bản phân phối Linux

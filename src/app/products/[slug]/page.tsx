@@ -11,6 +11,7 @@ import { ProductActions } from "@/components/storefront/product-actions";
 import { ProductTabs } from "@/components/storefront/product-tabs";
 import { ProductCard } from "@/components/storefront/product-card";
 import {
+  STOREFRONT_PRODUCT_CARD_SELECT,
   getStorefrontCategories,
   getStorefrontSettings,
   extractMegaMenuOverrides,
@@ -26,8 +27,25 @@ export const revalidate = 60;
 const getProduct = cache(async (slug: string) => {
   return prisma.product.findUnique({
     where: { slug },
-    include: {
-      category: true,
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      shortDescription: true,
+      description: true,
+      price: true,
+      originalPrice: true,
+      images: true,
+      specs: true,
+      inStock: true,
+      isFeatured: true,
+      isNew: true,
+      isArchived: true,
+      categoryId: true,
+      createdAt: true,
+      category: {
+        select: { id: true, name: true, slug: true },
+      },
     },
   });
 });
@@ -69,9 +87,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         id: { not: product.id },
         isArchived: false,
       },
-      include: {
-        category: true,
-      },
+      select: STOREFRONT_PRODUCT_CARD_SELECT,
       take: 4,
       orderBy: { createdAt: "desc" },
     }),

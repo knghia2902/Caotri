@@ -1,5 +1,27 @@
 import { prisma } from "@/lib/prisma";
 
+export const STOREFRONT_PRODUCT_CARD_SELECT = {
+  id: true,
+  name: true,
+  slug: true,
+  shortDescription: true,
+  price: true,
+  originalPrice: true,
+  images: true,
+  inStock: true,
+  isFeatured: true,
+  isNew: true,
+  categoryId: true,
+  createdAt: true,
+  category: {
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+    },
+  },
+} as const;
+
 // In-memory cache for ultra-fast response times (<1ms) within worker isolate
 interface CacheHolder<T> {
   data: T | null;
@@ -130,11 +152,7 @@ export async function getFeaturedProducts(take = 8) {
       where: { isFeatured: true, isArchived: false },
       take,
       orderBy: { createdAt: "desc" },
-      include: {
-        category: {
-          select: { id: true, name: true, slug: true },
-        },
-      },
+      select: STOREFRONT_PRODUCT_CARD_SELECT,
     });
     featuredProductsCache = { data, expiresAt: now + TTL_MS };
     return data;
@@ -157,11 +175,7 @@ export async function getNewProducts(take = 8) {
       where: { isNew: true, isArchived: false },
       take,
       orderBy: { createdAt: "desc" },
-      include: {
-        category: {
-          select: { id: true, name: true, slug: true },
-        },
-      },
+      select: STOREFRONT_PRODUCT_CARD_SELECT,
     });
     newProductsCache = { data, expiresAt: now + TTL_MS };
     return data;

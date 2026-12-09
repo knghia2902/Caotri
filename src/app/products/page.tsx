@@ -5,15 +5,19 @@ import { StorefrontFooter } from "@/components/storefront/storefront-footer";
 import { ProductCard } from "@/components/storefront/product-card";
 import { CatalogFilter } from "@/components/storefront/catalog-filter";
 import { CatalogSortSelect } from "@/components/storefront/catalog-sort-select";
+import { CatalogPagination } from "@/components/storefront/catalog-pagination";
 import {
+  STOREFRONT_PRODUCT_CARD_SELECT,
   getStorefrontCategories,
   getStorefrontSettings,
   extractMegaMenuOverrides,
 } from "@/lib/storefront-data";
 import { buildProductSearchFilter } from "@/lib/search-utils";
-import { ChevronRight, Package } from "lucide-react";
+import { Package } from "lucide-react";
 
 export const dynamic = "force-dynamic";
+
+const PAGE_SIZE = 24;
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -23,6 +27,8 @@ interface ProductsPageProps {
     maxPrice?: string;
     inStock?: string;
     sort?: string;
+    featured?: string;
+    page?: string;
   }>;
 }
 
@@ -30,10 +36,16 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const params = await searchParams;
   const search = params.search?.trim();
   const categorySlug = params.category?.trim();
-  const minPrice = params.minPrice ? Number(params.minPrice) : undefined;
-  const maxPrice = params.maxPrice ? Number(params.maxPrice) : undefined;
+  const rawMinPrice = params.minPrice ? Number(params.minPrice) : undefined;
+  const rawMaxPrice = params.maxPrice ? Number(params.maxPrice) : undefined;
+  const minPrice =
+    rawMinPrice !== undefined && Number.isFinite(rawMinPrice) ? rawMinPrice : undefined;
+  const maxPrice =
+    rawMaxPrice !== undefined && Number.isFinite(rawMaxPrice) ? rawMaxPrice : undefined;
   const inStockOnly = params.inStock === "true";
+  const featuredOnly = params.featured === "true";
   const sort = params.sort || "newest";
+  const page = Math.max(1, parseInt(params.page || "1", 10) || 1);
 
   // Xây dựng điều kiện lọc Prisma (Ẩn sản phẩm đã lưu kho)
   const where: any = {
@@ -63,6 +75,10 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     where.inStock = true;
   }
 
+  if (featuredOnly) {
+    where.isFeatured = true;
+  }
+
   // Sắp xếp
   let orderBy: any = { createdAt: "desc" };
   if (sort === "price_asc") {
@@ -74,19 +90,20 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   }
 
   // Nạp dữ liệu song song (categories và settings lấy từ cache tốc độ cao)
-  const [products, categories, settings] = await Promise.all([
+  const [products, totalCount, categories, settings] = await Promise.all([
     prisma.product.findMany({
       where,
+      select: STOREFRONT_PRODUCT_CARD_SELECT,
       orderBy,
-      include: {
-        category: {
-          select: { id: true, name: true, slug: true },
-        },
-      },
+      take: PAGE_SIZE,
+      skip: (page - 1) * PAGE_SIZE,
     }),
+    prisma.product.count({ where }),
     getStorefrontCategories(),
     getStorefrontSettings(),
   ]);
+
+  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
   const megaMenuOverrides = extractMegaMenuOverrides(settings);
 
@@ -135,7 +152,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 : "Tất Cả Sản Phẩm"}
             </h1>
             <p className="text-sm text-[#74746E] mt-2">
-              Tìm thấy {products.length} sản phẩm phù hợp
+              Tìm thấy {totalCount} sản phẩm phù hợp
             </p>
           </div>
 
@@ -178,11 +195,19 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 </Link>
               </div>
             ) : (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
-                {products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+                  {products.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+                <CatalogPagination
+                  currentPage={page}
+                  totalPages={totalPages}
+                  basePath="/products"
+                  searchParams={params}
+                />
+              </>
             )}
           </div>
         </div>

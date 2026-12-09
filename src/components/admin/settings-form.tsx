@@ -456,9 +456,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
                   disabled={isPending}
                   className="w-4 h-4 rounded text-[#111] focus:ring-0 cursor-pointer"
                 />
-                <span>
-                  {formData.email_notify_enabled === "true" ? "Đang BẬT thông báo" : "Đang TẮT"}
-                </span>
+                <span>Bật thông báo</span>
               </label>
 
               <Button
@@ -476,7 +474,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
                 ) : (
                   <>
                     <Send className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Gửi email kiểm tra (Test)</span>
+                    <span>Gửi Test</span>
                   </>
                 )}
               </Button>

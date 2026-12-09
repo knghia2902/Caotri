@@ -4,6 +4,17 @@ import { PrismaD1 } from "@prisma/adapter-d1";
 let localPrisma: PrismaClient | null = null;
 let cachedD1Prisma: PrismaClient | null = null;
 let lastDbBinding: any = null;
+let sqliteWalPromise: Promise<void> | null = null;
+
+function ensureSqliteWal(client: PrismaClient): void {
+  if (!sqliteWalPromise) {
+    sqliteWalPromise = (async () => {
+      await client.$queryRawUnsafe("PRAGMA journal_mode = WAL;").catch(() => {});
+      await client.$queryRawUnsafe("PRAGMA synchronous = NORMAL;").catch(() => {});
+      await client.$queryRawUnsafe("PRAGMA busy_timeout = 5000;").catch(() => {});
+    })();
+  }
+}
 
 function getLocalPrisma(): PrismaClient {
   if (!localPrisma) {
@@ -19,6 +30,7 @@ function getLocalPrisma(): PrismaClient {
       globalForPrisma.prisma = localPrisma;
     }
   }
+  ensureSqliteWal(localPrisma);
   return localPrisma;
 }
 

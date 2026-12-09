@@ -10,6 +10,16 @@ import { requireRole } from "@/lib/auth";
 
 const execAsync = promisify(exec);
 
+const RCLONE_LIST_CACHE_TTL_MS = 30_000;
+let rcloneListCache: {
+  files: string[];
+  expiresAt: number;
+} | null = null;
+
+function invalidateRcloneListCache() {
+  rcloneListCache = null;
+}
+
 const BACKUP_DIR = "/home/caotri/backups";
 const SCRIPT_PATH = "/home/caotri/scripts/backup.sh";
 const CONF_PATH = "/home/caotri/scripts/backup.conf";
@@ -188,10 +198,20 @@ export async function getBackupListAction(): Promise<BackupItem[]> {
     console.warn("Error reading local backup files:", e);
   }
 
-  // Đọc danh sách trên Google Drive (nếu rclone có kết nối)
+  // Đọc danh sách trên Google Drive (nếu rclone có kết nối) - cached 30s
   try {
-    const { stdout } = await execAsync("rclone lsf --files-only gdrive:CaoTri_Backups/ 2>/dev/null || true");
-    const gdriveFiles = stdout.split("\n").map((s) => s.trim()).filter(Boolean);
+    const now = Date.now();
+    let gdriveFiles: string[];
+    if (rcloneListCache && rcloneListCache.expiresAt > now) {
+      gdriveFiles = rcloneListCache.files;
+    } else {
+      const { stdout } = await execAsync("rclone lsf --files-only gdrive:CaoTri_Backups/ 2>/dev/null || true");
+      gdriveFiles = stdout.split("\n").map((s) => s.trim()).filter(Boolean);
+      rcloneListCache = {
+        files: gdriveFiles,
+        expiresAt: now + RCLONE_LIST_CACHE_TTL_MS,
+      };
+    }
 
     for (const gfile of gdriveFiles) {
       if (gfile.startsWith("caotri_backup_") && gfile.endsWith(".tar.gz")) {
@@ -234,6 +254,7 @@ export async function runBackupNowAction() {
 
     // Thực thi script sao lưu
     const { stdout, stderr } = await execAsync(SCRIPT_PATH, { timeout: 300000 });
+    invalidateRcloneListCache();
     revalidatePath("/admin/backups");
     return { success: true, message: "Đã tạo bản sao lưu thành công!" };
   } catch (error: any) {
@@ -264,6 +285,7 @@ export async function deleteBackupAction(filename: string) {
       // Ignore cloud delete error
     }
 
+    invalidateRcloneListCache();
     revalidatePath("/admin/backups");
     return { success: true };
   } catch (error: any) {
@@ -363,6 +385,7 @@ export async function saveGoogleDriveConfigAction(input: string) {
       create: { key: "backup_upload_gdrive", value: "true" },
     });
 
+    invalidateRcloneListCache();
     revalidatePath("/admin/backups");
     return { success: true };
   } catch (error: any) {
@@ -385,6 +408,7 @@ export async function disconnectGoogleDriveAction() {
       create: { key: "backup_upload_gdrive", value: "false" },
     });
 
+    invalidateRcloneListCache();
     revalidatePath("/admin/backups");
     return { success: true };
   } catch (error: any) {
