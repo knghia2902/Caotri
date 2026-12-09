@@ -74,19 +74,19 @@ const STATUS_TABS: { key: string; label: string }[] = [
   { key: "CANCELLED", label: "Đã hủy" },
 ];
 
-function getChannelBadgeStyle(channel?: string | null): string {
-  switch (channel) {
-    case "OFFLINE":
-      return "bg-emerald-50 text-emerald-700 border-emerald-200";
-    case "ZALO":
-      return "bg-blue-50 text-blue-700 border-blue-200";
-    case "FACEBOOK":
-      return "bg-indigo-50 text-indigo-700 border-indigo-200";
-    case "OTHER":
-      return "bg-amber-50 text-amber-700 border-amber-200";
-    case "WEB":
+function getStatusTextClass(status: string): string {
+  switch (status) {
+    case "COMPLETED":
+      return "text-[#21A366]";
+    case "SHIPPING":
+      return "text-sky-600";
+    case "PENDING":
+      return "text-amber-600";
+    case "CONTACTED":
+      return "text-[#555550]";
+    case "CANCELLED":
     default:
-      return "bg-zinc-100 text-zinc-700 border-zinc-200";
+      return "text-[#D94A4A]";
   }
 }
 
@@ -393,28 +393,18 @@ export function OrderTable({
                       key={order.id}
                       className="hover:bg-zinc-50/80 transition-colors group"
                     >
-                      {/* Order Number, Channel & Payment Badges, Date */}
+                      {/* Order Number, Channel & Payment Metadata, Date */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <Link
                           href={`/admin/orders/${order.id}`}
-                          className="font-bold text-[#111] hover:underline flex items-center gap-1"
+                          className="font-mono font-semibold text-[#111] hover:underline whitespace-nowrap"
                         >
                           #{order.orderNumber}
                         </Link>
-                        <div className="flex flex-wrap items-center gap-1 mt-1">
-                          <span
-                            className={`inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded text-[10px] font-semibold border ${getChannelBadgeStyle(
-                              order.channel
-                            )}`}
-                          >
-                            {getChannelLabel(order.channel)}
-                          </span>
-                          <span className="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#F7F7F5] text-[#74746E] border border-[#E7E7E3]">
-                            {getPaymentMethodLabel(order.paymentMethod)}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-[#74746E] mt-1">
-                          {formatDate(order.createdAt)}
+                        <div className="text-[11px] text-[#74746E] whitespace-nowrap mt-0.5">
+                          {formatDate(order.createdAt)} ·{" "}
+                          {getChannelLabel(order.channel)} ·{" "}
+                          {getPaymentMethodLabel(order.paymentMethod)}
                         </div>
                       </td>
 
@@ -510,17 +500,9 @@ export function OrderTable({
                                 e.target.value as OrderStatus
                               )
                             }
-                            className={`text-xs font-semibold px-2.5 py-1 rounded-lg border focus:outline-none transition-colors cursor-pointer ${
-                              order.status === "PENDING"
-                                ? "bg-amber-50 text-amber-800 border-amber-300"
-                                : order.status === "CONTACTED"
-                                ? "bg-blue-50 text-blue-800 border-blue-300"
-                                : order.status === "SHIPPING"
-                                ? "bg-indigo-50 text-indigo-800 border-indigo-300"
-                                : order.status === "COMPLETED"
-                                ? "bg-emerald-50 text-emerald-800 border-emerald-300"
-                                : "bg-zinc-100 text-zinc-700 border-zinc-300"
-                            }`}
+                            className={`bg-transparent border-0 rounded-md px-1.5 py-1 text-xs font-medium cursor-pointer focus:outline-none hover:bg-[#F3F3F1] transition-colors whitespace-nowrap ${getStatusTextClass(
+                              order.status
+                            )}`}
                           >
                             <option value="PENDING">Chờ xử lý</option>
                             <option value="CONTACTED">Đã liên hệ</option>

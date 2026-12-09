@@ -58,8 +58,19 @@ const CHANNEL_BAR_COLORS: Record<string, string> = {
 export function FinanceAnalyticsView({ analytics }: FinanceAnalyticsViewProps) {
   const { range, series, channelMix } = analytics;
 
+  // Lọc các ngày có phát sinh cho bảng chi tiết (giữ nguyên `series` cho biểu đồ)
+  const activeSeries = series.filter(
+    (row) =>
+      row.ordersCount > 0 ||
+      row.revenue !== 0 ||
+      row.cogs !== 0 ||
+      row.operatingExpenses !== 0 ||
+      row.otherIncome !== 0 ||
+      row.netProfit !== 0
+  );
+
   // Tổng hợp dòng footer cho bảng chi tiết theo từng ngày
-  const tableTotals = series.reduce(
+  const tableTotals = activeSeries.reduce(
     (acc, row) => ({
       ordersCount: acc.ordersCount + row.ordersCount,
       webRevenue: acc.webRevenue + row.webRevenue,
@@ -333,7 +344,7 @@ export function FinanceAnalyticsView({ analytics }: FinanceAnalyticsViewProps) {
             </p>
           </div>
           <span className="text-xs text-[#74746E]">
-            {series.length} ngày hiển thị
+            {activeSeries.length} ngày có phát sinh
           </span>
         </div>
 
@@ -370,120 +381,129 @@ export function FinanceAnalyticsView({ analytics }: FinanceAnalyticsViewProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#F3F3F1]">
-              {series.map((row) => {
-                const margin =
-                  row.revenue > 0 ? (row.netProfit / row.revenue) * 100 : 0;
-                const isAnchor =
-                  range.period === "day" && row.key === range.anchorKey;
-                const hasActivity =
-                  row.revenue > 0 ||
-                  row.operatingExpenses > 0 ||
-                  row.ordersCount > 0;
-
-                return (
-                  <tr
-                    key={row.key}
-                    className={`transition-colors hover:bg-[#FAFAFA] ${
-                      isAnchor ? "bg-[#F7F7F5]" : ""
-                    } ${!hasActivity ? "text-[#A3A39D]" : "text-[#111]"}`}
+              {activeSeries.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={10}
+                    className="py-8 px-4 text-center text-sm text-[#74746E]"
                   >
-                    <td className="py-2.5 px-4 whitespace-nowrap font-medium">
-                      <div className="flex items-center gap-2">
-                        <span>{row.label}</span>
-                        {isAnchor && (
-                          <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#111] text-white">
-                            Đang xem
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs">
-                      {row.ordersCount}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs">
-                      {formatPrice(row.webRevenue)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs">
-                      {formatPrice(row.offlineRevenue)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs font-semibold">
-                      {formatPrice(row.revenue)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs text-[#74746E]">
-                      {formatPrice(row.cogs)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs">
-                      {formatPrice(row.grossProfit)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs text-[#D94A4A]">
-                      {row.operatingExpenses > 0
-                        ? `-${formatPrice(row.operatingExpenses)}`
-                        : formatPrice(0)}
-                    </td>
-                    <td
-                      className={`py-2.5 px-3 text-right font-mono tabular-nums text-xs font-semibold ${
-                        row.netProfit > 0
-                          ? "text-[#21A366]"
-                          : row.netProfit < 0
-                          ? "text-[#D94A4A]"
-                          : ""
+                    Chưa có phát sinh doanh thu hoặc chi phí nào trong kỳ này.
+                  </td>
+                </tr>
+              ) : (
+                activeSeries.map((row) => {
+                  const margin =
+                    row.revenue > 0 ? (row.netProfit / row.revenue) * 100 : 0;
+                  const isAnchor =
+                    range.period === "day" && row.key === range.anchorKey;
+
+                  return (
+                    <tr
+                      key={row.key}
+                      className={`transition-colors hover:bg-[#FAFAFA] text-[#111] ${
+                        isAnchor ? "bg-[#F7F7F5]" : ""
                       }`}
                     >
-                      {row.netProfit > 0 ? "+" : ""}
-                      {formatPrice(row.netProfit)}
-                    </td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-xs">
-                      {row.revenue > 0 ? `${margin.toFixed(1)}%` : "—"}
-                    </td>
-                  </tr>
-                );
-              })}
+                      <td className="py-2.5 px-4 whitespace-nowrap font-medium">
+                        <div className="flex items-center gap-2">
+                          <span>{row.label}</span>
+                          {isAnchor && (
+                            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#111] text-white">
+                              Đang xem
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs">
+                        {row.ordersCount}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs">
+                        {formatPrice(row.webRevenue)}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs">
+                        {formatPrice(row.offlineRevenue)}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs font-semibold">
+                        {formatPrice(row.revenue)}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs text-[#74746E]">
+                        {formatPrice(row.cogs)}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs">
+                        {formatPrice(row.grossProfit)}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs text-[#D94A4A]">
+                        {row.operatingExpenses > 0
+                          ? `-${formatPrice(row.operatingExpenses)}`
+                          : formatPrice(0)}
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 text-right font-mono tabular-nums text-xs font-semibold ${
+                          row.netProfit > 0
+                            ? "text-[#21A366]"
+                            : row.netProfit < 0
+                            ? "text-[#D94A4A]"
+                            : ""
+                        }`}
+                      >
+                        {row.netProfit > 0 ? "+" : ""}
+                        {formatPrice(row.netProfit)}
+                      </td>
+                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-xs">
+                        {row.revenue > 0 ? `${margin.toFixed(1)}%` : "—"}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
-            <tfoot>
-              <tr className="bg-[#F7F7F5] border-t-2 border-[#E7E7E3] font-bold text-[#111]">
-                <td className="py-3 px-4 whitespace-nowrap text-xs uppercase tracking-wider">
-                  {range.period === "day" ? "Tổng 7 ngày" : "Tổng cộng"}
-                </td>
-                <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
-                  {tableTotals.ordersCount}
-                </td>
-                <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
-                  {formatPrice(tableTotals.webRevenue)}
-                </td>
-                <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
-                  {formatPrice(tableTotals.offlineRevenue)}
-                </td>
-                <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
-                  {formatPrice(tableTotals.revenue)}
-                </td>
-                <td className="py-3 px-3 text-right font-mono tabular-nums text-xs text-[#555550]">
-                  {formatPrice(tableTotals.cogs)}
-                </td>
-                <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
-                  {formatPrice(tableTotals.grossProfit)}
-                </td>
-                <td className="py-3 px-3 text-right font-mono tabular-nums text-xs text-[#D94A4A]">
-                  {tableTotals.operatingExpenses > 0
-                    ? `-${formatPrice(tableTotals.operatingExpenses)}`
-                    : formatPrice(0)}
-                </td>
-                <td
-                  className={`py-3 px-3 text-right font-mono tabular-nums text-xs ${
-                    tableTotals.netProfit >= 0
-                      ? "text-[#21A366]"
-                      : "text-[#D94A4A]"
-                  }`}
-                >
-                  {tableTotals.netProfit > 0 ? "+" : ""}
-                  {formatPrice(tableTotals.netProfit)}
-                </td>
-                <td className="py-3 px-4 text-right font-mono tabular-nums text-xs">
-                  {tableTotals.revenue > 0
-                    ? `${tableNetMargin.toFixed(1)}%`
-                    : "—"}
-                </td>
-              </tr>
-            </tfoot>
+            {activeSeries.length > 0 && (
+              <tfoot>
+                <tr className="bg-[#F7F7F5] border-t-2 border-[#E7E7E3] font-bold text-[#111]">
+                  <td className="py-3 px-4 whitespace-nowrap text-xs uppercase tracking-wider">
+                    {range.period === "day" ? "Tổng 7 ngày" : "Tổng cộng"}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
+                    {tableTotals.ordersCount}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
+                    {formatPrice(tableTotals.webRevenue)}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
+                    {formatPrice(tableTotals.offlineRevenue)}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
+                    {formatPrice(tableTotals.revenue)}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-xs text-[#555550]">
+                    {formatPrice(tableTotals.cogs)}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-xs">
+                    {formatPrice(tableTotals.grossProfit)}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-xs text-[#D94A4A]">
+                    {tableTotals.operatingExpenses > 0
+                      ? `-${formatPrice(tableTotals.operatingExpenses)}`
+                      : formatPrice(0)}
+                  </td>
+                  <td
+                    className={`py-3 px-3 text-right font-mono tabular-nums text-xs ${
+                      tableTotals.netProfit >= 0
+                        ? "text-[#21A366]"
+                        : "text-[#D94A4A]"
+                    }`}
+                  >
+                    {tableTotals.netProfit > 0 ? "+" : ""}
+                    {formatPrice(tableTotals.netProfit)}
+                  </td>
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs">
+                    {tableTotals.revenue > 0
+                      ? `${tableNetMargin.toFixed(1)}%`
+                      : "—"}
+                  </td>
+                </tr>
+              </tfoot>
+            )}
           </table>
         </div>
       </div>
