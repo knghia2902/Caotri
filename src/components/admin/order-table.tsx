@@ -353,13 +353,13 @@ export function OrderTable({
           <table className="w-full text-left text-xs text-[#111]">
             <thead className="bg-[#F7F7F5] border-b border-[#E7E7E3] text-[#74746E] uppercase font-semibold text-[11px] tracking-wider">
               <tr>
-                <th className="py-3.5 px-4">Mã Đơn</th>
-                <th className="py-3.5 px-4">Khách Hàng</th>
-                <th className="py-3.5 px-4">Số Điện Thoại</th>
-                <th className="py-3.5 px-4">Sản Phẩm</th>
-                <th className="py-3.5 px-4 text-right">Tổng Tiền</th>
-                <th className="py-3.5 px-4">Trạng Thái</th>
-                <th className="py-3.5 px-4 text-center">Chi Tiết</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Mã Đơn</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Khách Hàng</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Số Điện Thoại</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Sản Phẩm</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">Tổng Tiền</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Trạng Thái</th>
+                <th className="py-3.5 px-4 text-center whitespace-nowrap">Chi Tiết</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E7E7E3]">
@@ -403,13 +403,13 @@ export function OrderTable({
                         </Link>
                         <div className="flex flex-wrap items-center gap-1 mt-1">
                           <span
-                            className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border ${getChannelBadgeStyle(
+                            className={`inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded text-[10px] font-semibold border ${getChannelBadgeStyle(
                               order.channel
                             )}`}
                           >
                             {getChannelLabel(order.channel)}
                           </span>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#F7F7F5] text-[#74746E] border border-[#E7E7E3]">
+                          <span className="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#F7F7F5] text-[#74746E] border border-[#E7E7E3]">
                             {getPaymentMethodLabel(order.paymentMethod)}
                           </span>
                         </div>

@@ -129,12 +129,12 @@ export function CategoryTable({ categories }: CategoryTableProps) {
           <table className="w-full text-left text-sm text-[#111]">
             <thead className="bg-[#FAFAFA] text-xs font-semibold text-[#111]">
               <tr>
-                <th className="py-3.5 px-4 w-16 text-center border-b border-[#E7E7E3]">Thứ tự</th>
-                <th className="py-3.5 px-4 border-b border-[#E7E7E3]">Ảnh / Icon</th>
-                <th className="py-3.5 px-4 border-b border-[#E7E7E3]">Tên danh mục</th>
-                <th className="py-3.5 px-4 border-b border-[#E7E7E3]">Đường dẫn (Slug)</th>
-                <th className="py-3.5 px-4 text-center border-b border-[#E7E7E3]">Số sản phẩm</th>
-                <th className="py-3.5 px-4 text-right border-b border-[#E7E7E3]">Thao tác</th>
+                <th className="py-3.5 px-4 w-16 text-center border-b border-[#E7E7E3] whitespace-nowrap">Thứ tự</th>
+                <th className="py-3.5 px-4 border-b border-[#E7E7E3] whitespace-nowrap">Ảnh / Icon</th>
+                <th className="py-3.5 px-4 border-b border-[#E7E7E3] whitespace-nowrap">Tên danh mục</th>
+                <th className="py-3.5 px-4 border-b border-[#E7E7E3] whitespace-nowrap">Đường dẫn (Slug)</th>
+                <th className="py-3.5 px-4 text-center border-b border-[#E7E7E3] whitespace-nowrap">Số sản phẩm</th>
+                <th className="py-3.5 px-4 text-right border-b border-[#E7E7E3] whitespace-nowrap">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -196,7 +196,7 @@ export function CategoryTable({ categories }: CategoryTableProps) {
 
                     {/* Slug */}
                     <td className="py-3 px-4 align-middle">
-                      <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md bg-[#FAFAFA] text-[#74746E] border border-[#E7E7E3]">
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs px-2.5 py-1 rounded-md bg-[#FAFAFA] text-[#74746E] border border-[#E7E7E3]">
                         /{cat.slug}
                       </span>
                     </td>
@@ -207,8 +207,8 @@ export function CategoryTable({ categories }: CategoryTableProps) {
                         variant={cat._count.products > 0 ? "secondary" : "outline"}
                         className={
                           cat._count.products > 0
-                            ? "bg-[#111] text-white border border-[#111] rounded-md text-xs"
-                            : "text-[#74746E] border-[#E7E7E3] rounded-md text-xs"
+                            ? "bg-[#111] text-white border border-[#111] rounded-md text-xs whitespace-nowrap"
+                            : "text-[#74746E] border-[#E7E7E3] rounded-md text-xs whitespace-nowrap"
                         }
                       >
                         {cat._count.products} sản phẩm

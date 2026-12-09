@@ -578,21 +578,22 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
           <table className="w-full text-left text-sm text-[#111]">
             <thead className="bg-[#FAFAFA] border-b border-[#E7E7E3] text-xs font-semibold uppercase text-[#74746E] tracking-wider">
               <tr>
-                <th className="py-3 px-4 w-16 align-middle">Ảnh</th>
-                <th className="py-3 px-4 align-middle">Tên sản phẩm</th>
-                <th className="py-3 px-4 align-middle">Danh mục</th>
-                <th className="py-3 px-4 align-middle">Giá bán</th>
-                <th className="py-3 px-4 align-middle text-center">Bảo hành</th>
-                <th className="py-3 px-4 align-middle text-center">Nổi bật</th>
-                <th className="py-3 px-4 align-middle text-center">Tồn kho</th>
+                <th className="py-3 px-4 w-16 align-middle whitespace-nowrap">Ảnh</th>
+                <th className="py-3 px-4 align-middle whitespace-nowrap">Tên sản phẩm</th>
+                <th className="py-3 px-4 align-middle whitespace-nowrap">Danh mục</th>
+                <th className="py-3 px-4 align-middle whitespace-nowrap">Giá bán</th>
+                <th className="py-3 px-4 align-middle whitespace-nowrap">Giá vốn</th>
+                <th className="py-3 px-4 align-middle text-center whitespace-nowrap">Bảo hành</th>
+                <th className="py-3 px-4 align-middle text-center whitespace-nowrap">Nổi bật</th>
+                <th className="py-3 px-4 align-middle text-center whitespace-nowrap">Tồn kho</th>
                 <th className="py-3 px-4 align-middle whitespace-nowrap">Ngày đăng</th>
-                <th className="py-3 px-4 align-middle text-right">Thao tác</th>
+                <th className="py-3 px-4 align-middle text-right whitespace-nowrap">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E7E7E3]">
               {filteredProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-[#74746E]">
+                  <td colSpan={10} className="py-12 text-center text-[#74746E]">
                     <Package className="w-10 h-10 mx-auto mb-3 text-[#A3A39D]" />
                     <p className="text-sm font-medium">Không tìm thấy sản phẩm nào phù hợp</p>
                     <p className="text-xs text-[#A3A39D] mt-1">
@@ -637,14 +638,14 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                       </td>
 
                       {/* Name & Slug */}
-                      <td className="py-3 px-4 align-middle max-w-xs sm:max-w-sm">
+                      <td className="py-3 px-4 align-middle min-w-[180px] max-w-[240px] xl:max-w-[280px]">
                         <div className="flex flex-col justify-center">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="font-semibold text-[#111] group-hover:text-[#111] transition-colors line-clamp-1">
                               {product.name}
                             </span>
                             {product.isArchived && (
-                              <span className="h-5 px-1.5 rounded-md bg-amber-50 text-amber-800 border border-amber-300 text-[10px] font-semibold inline-flex items-center gap-1 shrink-0">
+                              <span className="h-5 px-1.5 rounded-md bg-amber-50 text-amber-800 border border-amber-300 text-[10px] font-semibold inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
                                 <Archive className="w-2.5 h-2.5" />
                                 <span>Lưu kho</span>
                               </span>
@@ -657,62 +658,65 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                       </td>
 
                       {/* Category */}
-                      <td className="py-3 px-4 align-middle">
-                        <span className="text-xs font-medium text-[#555550]">
+                      <td className="py-3 px-4 align-middle whitespace-nowrap">
+                        <span className="text-xs font-medium text-[#555550] whitespace-nowrap">
                           {product.category.name}
                         </span>
                       </td>
 
                       {/* Price */}
-                      <td className="py-3 px-4 align-middle font-mono tabular-nums">
+                      <td className="py-3 px-4 align-middle font-mono tabular-nums whitespace-nowrap">
                         <div className="flex flex-col justify-center">
-                          <div className="font-bold text-[#111] tabular-nums">
+                          <div className="font-semibold text-[#111] whitespace-nowrap tabular-nums">
                             {formatPrice(product.price)}
                           </div>
-                          {product.costPrice && product.costPrice > 0 ? (
-                            <button
-                              type="button"
-                              onClick={() => setViewingInternalNoteProduct(product)}
-                              className="text-[11px] text-[#74746E] hover:text-[#111] inline-flex items-center gap-1 font-sans mt-0.5 transition-colors cursor-pointer text-left"
-                              title="Sổ tính & Ghi chú"
-                            >
-                              <span>Vốn: <span className="font-mono tabular-nums text-[#555550]">{formatPrice(product.costPrice)}</span></span>
-                              {product.internalNote && (
-                                <FileText className="w-3 h-3 text-indigo-600 shrink-0" />
-                              )}
-                            </button>
-                          ) : product.internalNote ? (
-                            <button
-                              type="button"
-                              onClick={() => setViewingInternalNoteProduct(product)}
-                              className="text-[11px] text-[#74746E] hover:text-[#111] inline-flex items-center gap-1 font-sans mt-0.5 transition-colors cursor-pointer text-left"
-                              title="Ghi chú nội bộ"
-                            >
-                              <FileText className="w-3 h-3 text-indigo-600 shrink-0" />
-                              <span>Ghi chú</span>
-                            </button>
-                          ) : product.originalPrice && product.originalPrice > product.price ? (
-                            <div className="text-xs text-[#74746E] line-through tabular-nums">
+                          {product.originalPrice && product.originalPrice > product.price && (
+                            <div className="text-xs text-[#74746E] line-through whitespace-nowrap tabular-nums">
                               {formatPrice(product.originalPrice)}
                             </div>
-                          ) : null}
+                          )}
+                        </div>
+                      </td>
+
+                      {/* Cost Price & Internal Note */}
+                      <td className="py-3 px-4 align-middle whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1 whitespace-nowrap">
+                          <span className="whitespace-nowrap tabular-nums text-xs font-medium text-[#555550]">
+                            {product.costPrice ? formatPrice(product.costPrice) : "—"}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setViewingInternalNoteProduct(product)}
+                            className={`shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-md transition-colors cursor-pointer ${
+                              product.internalNote
+                                ? "text-indigo-600 hover:bg-indigo-50"
+                                : "text-[#A3A39D] hover:text-[#111] hover:bg-[#F3F3F1]"
+                            }`}
+                            title={
+                              product.internalNote
+                                ? "Sổ tính & Ghi chú nội bộ"
+                                : "Xem / thêm sổ tính & ghi chú nội bộ"
+                            }
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                          </button>
                         </div>
                       </td>
 
                       {/* Warranty */}
-                      <td className="py-3 px-4 align-middle text-center">
+                      <td className="py-3 px-4 align-middle text-center whitespace-nowrap">
                         {hasWarranty(product) ? (
                           <button
                             type="button"
                             onClick={() => setViewingWarrantyProduct(product)}
-                            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-medium transition-colors cursor-pointer"
+                            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
                             title="Bấm để xem hồ sơ bảo hành & ảnh hóa đơn"
                           >
-                            <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+                            <ShieldCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                             <span>Còn BH</span>
                           </button>
                         ) : (
-                          <span className="text-xs text-[#A3A39D] font-medium">
+                          <span className="text-xs text-[#A3A39D] font-medium whitespace-nowrap">
                             Hết BH
                           </span>
                         )}
@@ -748,24 +752,24 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                       </td>
 
                       {/* Quick-Toggle Stock */}
-                      <td className="py-3 px-4 align-middle text-center">
+                      <td className="py-3 px-4 align-middle text-center whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => handleToggleStock(product)}
                           disabled={togglingStockId === product.id}
                           title="Bấm 1-Click để đổi trạng thái Còn hàng / Hết hàng"
-                          className={`h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-lg text-xs font-medium border transition-all ${
+                          className={`h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-lg text-xs font-medium border transition-all whitespace-nowrap ${
                             product.inStock
                               ? "bg-emerald-50 text-[#21A366] border-emerald-200 hover:bg-emerald-100"
                               : "bg-red-50 text-[#D94A4A] border-red-200 hover:bg-red-100"
                           }`}
                         >
                           {togglingStockId === product.id ? (
-                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                           ) : product.inStock ? (
-                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                           ) : (
-                            <XCircle className="w-3.5 h-3.5" />
+                            <XCircle className="w-3.5 h-3.5 shrink-0" />
                           )}
                           <span>{product.inStock ? "Còn hàng" : "Hết hàng"}</span>
                         </button>
@@ -789,15 +793,15 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                       </td>
 
                       {/* Actions */}
-                      <td className="py-3 px-4 align-middle text-right">
-                        <div className="flex items-center justify-end gap-1.5">
+                      <td className="py-3 px-4 align-middle text-right whitespace-nowrap">
+                        <div className="inline-flex items-center justify-end gap-0.5">
                           {/* Xem trên storefront */}
                           <a
                             href={`/products/${product.slug}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Xem trang sản phẩm (mở tab mới)"
-                            className="h-8 w-8 inline-flex items-center justify-center rounded-lg border border-[#E7E7E3] bg-white text-[#74746E] hover:text-[#111] hover:bg-[#F3F3F1] transition-all"
+                            className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[#74746E] hover:text-[#111] hover:bg-[#F3F3F1] transition-colors"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
@@ -812,10 +816,10 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                                 ? "Đang lưu kho (đã ẩn ngoài web). Bấm để mở bán lại ra website"
                                 : "Đang bán ngoài web. Bấm để cất vào kho (ẩn khỏi website)"
                             }
-                            className={`h-8 w-8 inline-flex items-center justify-center rounded-lg border transition-all ${
+                            className={`w-7 h-7 inline-flex items-center justify-center rounded-md transition-colors ${
                               product.isArchived
-                                ? "bg-amber-50 border-amber-300 text-amber-700 hover:bg-amber-100"
-                                : "bg-white border-[#E7E7E3] text-[#74746E] hover:text-[#111] hover:bg-[#F3F3F1]"
+                                ? "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                                : "text-[#74746E] hover:text-[#111] hover:bg-[#F3F3F1]"
                             }`}
                           >
                             {togglingArchiveId === product.id ? (
@@ -832,7 +836,7 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                             <button
                               type="button"
                               title="Chỉnh sửa sản phẩm"
-                              className="h-8 w-8 inline-flex items-center justify-center rounded-lg border border-[#E7E7E3] bg-white text-[#74746E] hover:text-[#111] hover:bg-[#F3F3F1] transition-all"
+                              className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[#74746E] hover:text-[#111] hover:bg-[#F3F3F1] transition-colors"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
@@ -844,7 +848,7 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
                             onClick={() => handleDelete(product)}
                             disabled={deletingId === product.id}
                             title="Xóa sản phẩm"
-                            className="h-8 w-8 inline-flex items-center justify-center rounded-lg border border-[#E7E7E3] bg-white text-[#74746E] hover:text-[#D94A4A] hover:bg-red-50 hover:border-red-200 transition-all"
+                            className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[#74746E] hover:text-[#D94A4A] hover:bg-red-50 transition-colors"
                           >
                             {deletingId === product.id ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin text-[#D94A4A]" />

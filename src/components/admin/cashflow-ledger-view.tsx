@@ -345,7 +345,7 @@ export function CashflowLedgerView({
               <tr className="bg-[#F7F7F5] border-b border-[#E7E7E3] text-[11px] font-semibold uppercase tracking-wider text-[#74746E]">
                 <th className="py-3 px-4 whitespace-nowrap">Thời gian</th>
                 <th className="py-3 px-3 whitespace-nowrap">Loại</th>
-                <th className="py-3 px-4">Danh mục &amp; Diễn giải</th>
+                <th className="py-3 px-4 whitespace-nowrap">Danh mục &amp; Diễn giải</th>
                 <th className="py-3 px-3 whitespace-nowrap">Phương thức</th>
                 <th className="py-3 px-4 text-right whitespace-nowrap">
                   Số tiền

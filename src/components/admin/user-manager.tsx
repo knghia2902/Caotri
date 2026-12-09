@@ -383,11 +383,11 @@ export function UserManager({ initialUsers, currentUserId }: UserManagerProps) {
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="bg-[#FAFAF8] border-b border-[#E7E7E3] text-[#74746E]">
-                <th className="py-3.5 px-4 font-semibold">Tài khoản & Email</th>
-                <th className="py-3.5 px-4 font-semibold">Vai trò / Phân quyền</th>
-                <th className="py-3.5 px-4 font-semibold">Ngày tham gia</th>
-                <th className="py-3.5 px-4 font-semibold">Trạng thái</th>
-                <th className="py-3.5 px-4 font-semibold text-right">Thao tác</th>
+                <th className="py-3.5 px-4 font-semibold whitespace-nowrap">Tài khoản & Email</th>
+                <th className="py-3.5 px-4 font-semibold whitespace-nowrap">Vai trò / Phân quyền</th>
+                <th className="py-3.5 px-4 font-semibold whitespace-nowrap">Ngày tham gia</th>
+                <th className="py-3.5 px-4 font-semibold whitespace-nowrap">Trạng thái</th>
+                <th className="py-3.5 px-4 font-semibold text-right whitespace-nowrap">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E7E7E3]">
@@ -433,7 +433,7 @@ export function UserManager({ initialUsers, currentUserId }: UserManagerProps) {
                                 {user.name}
                               </span>
                               {isCurrentUser && (
-                                <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span className="inline-flex items-center whitespace-nowrap px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                   Bạn (Đang đăng nhập)
                                 </span>
                               )}
@@ -449,12 +449,12 @@ export function UserManager({ initialUsers, currentUserId }: UserManagerProps) {
                       {/* Role */}
                       <td className="py-3.5 px-4">
                         {isAdmin ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
                             <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
                             Quản trị viên (ADMIN)
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                             <UserCog className="w-3.5 h-3.5 text-blue-600" />
                             Nhân viên (STAFF)
                           </span>
@@ -462,13 +462,13 @@ export function UserManager({ initialUsers, currentUserId }: UserManagerProps) {
                       </td>
 
                       {/* Date */}
-                      <td className="py-3.5 px-4 text-[#74746E]">
+                      <td className="py-3.5 px-4 text-[#74746E] whitespace-nowrap">
                         {formatDate(user.createdAt)}
                       </td>
 
                       {/* Status */}
                       <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600">
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-medium text-emerald-600">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                           Hoạt động
                         </span>

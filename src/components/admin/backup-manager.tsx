@@ -234,12 +234,12 @@ export function BackupManager({ initialConfig, initialBackups }: BackupManagerPr
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold text-[#111]">Đám mây Google Drive</h2>
                 {config.gdrive_connected ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Đã kết nối
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     Chưa kết nối
                   </span>
@@ -530,11 +530,11 @@ export function BackupManager({ initialConfig, initialBackups }: BackupManagerPr
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[#E7E7E3] text-[#74746E] font-semibold">
-                  <th className="pb-3 pr-4">Tên file bản sao lưu</th>
-                  <th className="pb-3 px-4">Thời gian tạo</th>
-                  <th className="pb-3 px-4">Dung lượng</th>
-                  <th className="pb-3 px-4">Nơi lưu trữ</th>
-                  <th className="pb-3 pl-4 text-right">Thao tác</th>
+                  <th className="pb-3 pr-4 whitespace-nowrap">Tên file bản sao lưu</th>
+                  <th className="pb-3 px-4 whitespace-nowrap">Thời gian tạo</th>
+                  <th className="pb-3 px-4 whitespace-nowrap">Dung lượng</th>
+                  <th className="pb-3 px-4 whitespace-nowrap">Nơi lưu trữ</th>
+                  <th className="pb-3 pl-4 text-right whitespace-nowrap">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E7E7E3]">

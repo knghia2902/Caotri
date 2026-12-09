@@ -513,13 +513,13 @@ export default async function AdminDashboardPage() {
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="border-y border-[#E7E7E3] bg-[#F7F7F5] text-[#74746E] font-medium">
-                    <th className="py-3 px-4">Mã đơn</th>
-                    <th className="py-3 px-4">Khách hàng</th>
-                    <th className="py-3 px-4">Sản phẩm</th>
-                    <th className="py-3 px-4 text-right">Tổng tiền</th>
-                    <th className="py-3 px-4 text-center">Trạng thái</th>
-                    <th className="py-3 px-4 text-right">Ngày đặt</th>
-                    <th className="py-3 px-4 text-center">Thao tác</th>
+                    <th className="py-3 px-4 whitespace-nowrap">Mã đơn</th>
+                    <th className="py-3 px-4 whitespace-nowrap">Khách hàng</th>
+                    <th className="py-3 px-4 whitespace-nowrap">Sản phẩm</th>
+                    <th className="py-3 px-4 text-right whitespace-nowrap">Tổng tiền</th>
+                    <th className="py-3 px-4 text-center whitespace-nowrap">Trạng thái</th>
+                    <th className="py-3 px-4 text-right whitespace-nowrap">Ngày đặt</th>
+                    <th className="py-3 px-4 text-center whitespace-nowrap">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E7E7E3]">
