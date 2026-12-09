@@ -109,8 +109,8 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 w-full">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <div className="space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <div className="flex flex-col gap-6 h-full">
       {/* Block 1: Logo & Nhận diện thương hiệu */}
       <div className="rounded-[10px] border border-[#E7E7E3] bg-white p-6 space-y-5">
         <div className="flex items-center gap-3 pb-3 border-b border-[#E7E7E3]">
@@ -245,7 +245,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       </div>
 
       {/* Block 3: Thông tin cửa hàng */}
-      <div className="rounded-[10px] border border-[#E7E7E3] bg-white p-6 space-y-5">
+      <div className="rounded-[10px] border border-[#E7E7E3] bg-white p-6 space-y-5 flex-1">
         <div className="flex items-center gap-3 pb-3 border-b border-[#E7E7E3]">
           <div className="w-9 h-9 rounded-lg bg-[#F7F7F5] border border-[#E7E7E3] flex items-center justify-center text-[#111111]">
             <Store className="w-5 h-5" />
@@ -307,7 +307,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       </div>
         </div>
 
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6 h-full">
       {/* Block 4: Cấu hình Thông báo Email khi có đơn hàng (Gmail SMTP) */}
       <div className="rounded-[10px] border border-[#E7E7E3] bg-white p-6 space-y-5">
         <div className="flex items-center gap-3 pb-3 border-b border-[#E7E7E3]">
@@ -484,7 +484,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       </div>
 
       {/* Block 5: Chính sách & Ghi chú mặc định sản phẩm */}
-      <div className="rounded-[10px] border border-[#E7E7E3] bg-white p-6 space-y-5">
+      <div className="rounded-[10px] border border-[#E7E7E3] bg-white p-6 space-y-5 flex-1 flex flex-col">
         <div className="flex items-center gap-3 pb-3 border-b border-[#E7E7E3]">
           <div className="w-9 h-9 rounded-lg bg-[#F7F7F5] border border-[#E7E7E3] flex items-center justify-center text-[#111111]">
             <ShieldCheck className="w-5 h-5" />
