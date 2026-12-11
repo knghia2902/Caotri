@@ -7,7 +7,6 @@ import { ProductCard } from "@/components/storefront/product-card";
 import { CatalogFilter } from "@/components/storefront/catalog-filter";
 import { CatalogSortSelect } from "@/components/storefront/catalog-sort-select";
 import { CategorySubNav } from "@/components/storefront/category-sub-nav";
-import { CatalogPagination } from "@/components/storefront/catalog-pagination";
 import {
   STOREFRONT_PRODUCT_CARD_SELECT,
   getStorefrontCategories,
@@ -18,8 +17,6 @@ import { buildProductSearchFilter } from "@/lib/search-utils";
 import { Package, X } from "lucide-react";
 
 export const dynamic = "force-dynamic";
-
-const PAGE_SIZE = 24;
 
 interface CategoryPageProps {
   params: Promise<{
@@ -32,7 +29,6 @@ interface CategoryPageProps {
     sort?: string;
     search?: string;
     q?: string;
-    page?: string;
   }>;
 }
 
@@ -52,7 +48,6 @@ export default async function CategoryPage({
   const inStockOnly = sParams.inStock === "true";
   const sort = sParams.sort || "newest";
   const searchQuery = sParams.search?.trim() || sParams.q?.trim();
-  const page = Math.max(1, parseInt(sParams.page || "1", 10) || 1);
 
   // Nạp danh mục và cấu hình từ cache
   const [categories, settings] = await Promise.all([
@@ -108,19 +103,12 @@ export default async function CategoryPage({
     orderBy = [{ isFeatured: "desc" }, { createdAt: "desc" }];
   }
 
-  // Nạp sản phẩm và tổng số lượng song song
-  const [products, totalCount] = await Promise.all([
-    prisma.product.findMany({
-      where,
-      select: STOREFRONT_PRODUCT_CARD_SELECT,
-      orderBy,
-      take: PAGE_SIZE,
-      skip: (page - 1) * PAGE_SIZE,
-    }),
-    prisma.product.count({ where }),
-  ]);
-
-  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+  // Nạp danh sách sản phẩm thuộc danh mục
+  const products = await prisma.product.findMany({
+    where,
+    select: STOREFRONT_PRODUCT_CARD_SELECT,
+    orderBy,
+  });
 
   const megaMenuOverrides = extractMegaMenuOverrides(settings);
 
@@ -163,7 +151,7 @@ export default async function CategoryPage({
                 {currentCategory.name}
               </h1>
               <span className="text-sm font-semibold bg-[#EBEBE8] text-[#111] px-2.5 py-0.5 rounded-full">
-                {totalCount} sản phẩm
+                {products.length} sản phẩm
               </span>
             </div>
 
@@ -222,19 +210,11 @@ export default async function CategoryPage({
                 </Link>
               </div>
             ) : (
-              <>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-                  {products.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
-                <CatalogPagination
-                  currentPage={page}
-                  totalPages={totalPages}
-                  basePath={`/category/${currentCategory.slug}`}
-                  searchParams={sParams}
-                />
-              </>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+                {products.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
             )}
           </div>
         </div>

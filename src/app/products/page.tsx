@@ -5,7 +5,6 @@ import { StorefrontFooter } from "@/components/storefront/storefront-footer";
 import { ProductCard } from "@/components/storefront/product-card";
 import { CatalogFilter } from "@/components/storefront/catalog-filter";
 import { CatalogSortSelect } from "@/components/storefront/catalog-sort-select";
-import { CatalogPagination } from "@/components/storefront/catalog-pagination";
 import {
   STOREFRONT_PRODUCT_CARD_SELECT,
   getStorefrontCategories,
@@ -17,8 +16,6 @@ import { Package } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
-const PAGE_SIZE = 24;
-
 interface ProductsPageProps {
   searchParams: Promise<{
     search?: string;
@@ -28,7 +25,6 @@ interface ProductsPageProps {
     inStock?: string;
     sort?: string;
     featured?: string;
-    page?: string;
   }>;
 }
 
@@ -45,7 +41,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const inStockOnly = params.inStock === "true";
   const featuredOnly = params.featured === "true";
   const sort = params.sort || "newest";
-  const page = Math.max(1, parseInt(params.page || "1", 10) || 1);
 
   // Xây dựng điều kiện lọc Prisma (Ẩn sản phẩm đã lưu kho)
   const where: any = {
@@ -90,20 +85,15 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   }
 
   // Nạp dữ liệu song song (categories và settings lấy từ cache tốc độ cao)
-  const [products, totalCount, categories, settings] = await Promise.all([
+  const [products, categories, settings] = await Promise.all([
     prisma.product.findMany({
       where,
       select: STOREFRONT_PRODUCT_CARD_SELECT,
       orderBy,
-      take: PAGE_SIZE,
-      skip: (page - 1) * PAGE_SIZE,
     }),
-    prisma.product.count({ where }),
     getStorefrontCategories(),
     getStorefrontSettings(),
   ]);
-
-  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
   const megaMenuOverrides = extractMegaMenuOverrides(settings);
 
@@ -152,7 +142,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 : "Tất Cả Sản Phẩm"}
             </h1>
             <p className="text-sm text-[#74746E] mt-2">
-              Tìm thấy {totalCount} sản phẩm phù hợp
+              Tìm thấy {products.length} sản phẩm phù hợp
             </p>
           </div>
 
@@ -195,19 +185,11 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 </Link>
               </div>
             ) : (
-              <>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
-                  {products.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
-                <CatalogPagination
-                  currentPage={page}
-                  totalPages={totalPages}
-                  basePath="/products"
-                  searchParams={params}
-                />
-              </>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+                {products.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
             )}
           </div>
         </div>
