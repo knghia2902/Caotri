@@ -1297,7 +1297,7 @@ export function ProductTable({ products: initialProducts, categories }: ProductT
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title={`Xóa vĩnh viễn "${deleteTarget?.name || ""}"?`}
-        description="Nếu sản phẩm chỉ tạm hết hàng, hãy bấm Hủy và đổi trạng thái Còn hàng / Hết hàng để giữ lại thông tin & ảnh. Nếu xóa vĩnh viễn, sản phẩm và toàn bộ file ảnh trên máy chủ sẽ bị xóa khỏi hệ thống."
+        description="Hành động này sẽ xóa sản phẩm và ảnh trên server. Lịch sử đơn hàng và số liệu Dòng tiền (nếu đã bán) vẫn được bảo toàn nguyên vẹn."
         confirmLabel="Xóa vĩnh viễn"
         cancelLabel="Hủy"
         variant="danger"

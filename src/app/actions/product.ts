@@ -213,33 +213,36 @@ export async function deleteProduct(id: string) {
   try {
     await requireRole(["ADMIN", "STAFF"]);
 
-    // 1. Lấy thông tin sản phẩm trước khi xóa (bao gồm danh sách ảnh & ảnh bảo hành)
+    // 1. Lấy thông tin sản phẩm trước khi xóa (bao gồm giá vốn, danh sách ảnh & ảnh bảo hành)
     const existingProduct = await prisma.product.findUnique({
       where: { id },
-      select: { id: true, name: true, images: true, warrantyImages: true },
+      select: { id: true, name: true, costPrice: true, images: true, warrantyImages: true },
     });
 
     if (!existingProduct) {
       return { success: false, error: "Sản phẩm không tồn tại hoặc đã được xóa trước đó" };
     }
 
-    // 2. Kiểm tra xem sản phẩm có nằm trong đơn hàng nào không
-    const orderItemCount = await prisma.orderItem.count({
-      where: { productId: id },
-    });
-    if (orderItemCount > 0) {
-      return {
-        success: false,
-        error: `Sản phẩm "${existingProduct.name}" đã phát sinh trong ${orderItemCount} đơn hàng của khách. Để bảo toàn lịch sử hóa đơn, vui lòng chuyển trạng thái sang "Lưu kho" thay vì xóa hẳn.`,
-      };
-    }
+    // 2. Xóa sản phẩm trong transaction: bảo toàn giá vốn cho đơn hàng cũ, gỡ liên kết OrderItem rồi xóa Product
+    await prisma.$transaction(async (tx) => {
+      if (existingProduct.costPrice !== null) {
+        await tx.orderItem.updateMany({
+          where: { productId: id, costPrice: null },
+          data: { costPrice: existingProduct.costPrice },
+        });
+      }
 
-    // 3. Xóa record sản phẩm trong Database
-    await prisma.product.delete({
-      where: { id },
+      await tx.orderItem.updateMany({
+        where: { productId: id },
+        data: { productId: null },
+      });
+
+      await tx.product.delete({
+        where: { id },
+      });
     });
 
-    // 4. Xóa các file ảnh vật lý trên server (nằm trong thư mục public/uploads/)
+    // 3. Xóa các file ảnh vật lý trên server (nằm trong thư mục public/uploads/)
     let allImagesToDelete: string[] = [];
     try {
       allImagesToDelete = allImagesToDelete.concat(JSON.parse(existingProduct.images || "[]"));
@@ -259,6 +262,8 @@ export async function deleteProduct(id: string) {
     invalidateStorefrontCache();
     revalidatePath("/admin/products");
     revalidatePath("/admin/categories");
+    revalidatePath("/admin/orders");
+    revalidatePath("/admin/finance");
     revalidatePath("/");
 
     return {
